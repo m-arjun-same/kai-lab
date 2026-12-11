@@ -2,7 +2,10 @@
 // helmet with goggles + blue visor, olive cargos, straps and pouches.
 // Built on the Kai Lab skeleton; actions drive it.
 import * as THREE from 'three';
-const M = (c, r = 0.8) => new THREE.MeshStandardMaterial({ color: c, roughness: r });
+// Drawn look from the learned engine: flat band shading (3-step toon).
+const grad = new THREE.DataTexture(new Uint8Array([90, 170, 255]), 3, 1, THREE.RedFormat);
+grad.minFilter = grad.magFilter = THREE.NearestFilter; grad.needsUpdate = true;
+const M = (c) => new THREE.MeshToonMaterial({ color: c, gradientMap: grad });
 const WHITE = M(0xf4f4f0, .65), ORANGE = M(0xf06414, .6), BLACK = M(0x1c1e22, .55),
   GREY = M(0x6d747c, .5), DARK = M(0x2c2f33, .7), OLIVE = M(0x6b6248, .9),
   VISOR = new THREE.MeshStandardMaterial({ color: 0x0b5f86, roughness: .15, emissive: 0x0a4a6e, emissiveIntensity: .7 });

@@ -36,7 +36,7 @@ const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0xaab3e6);
 const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 60);
-let yaw = 0.5, pitch = 0.3, dist = 3.6;
+let yaw = 0.5, pitch = 0.3, dist = 4.2;
 const ground = new THREE.Mesh(new THREE.CircleGeometry(6, 48),
   new THREE.MeshStandardMaterial({ color: 0x9aa5dd, roughness: 1 }));
 ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
@@ -47,7 +47,7 @@ sun.shadow.mapSize.set(2048, 2048); scene.add(sun);
 
 const { root, bones } = buildSkeleton();
 buildTechBody(bones);
-const holder = new THREE.Group(); holder.add(root); scene.add(holder);
+const holder = new THREE.Group(); holder.add(root); holder.scale.set(0.94, 1.14, 0.94); scene.add(holder);
 const rest = restPose(bones);
 const helper = new THREE.SkeletonHelper(root); helper.visible = false; scene.add(helper);
 document.getElementById('bones').onchange = e => helper.visible = e.target.checked;

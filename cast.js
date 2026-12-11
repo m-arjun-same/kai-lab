@@ -48,4 +48,9 @@ export const CAST = [
     head: ['Slab (own)'], top: ['Hoodie', 'Green'], bottom: ['Shorts', 'Pink'], feet: ['Runners', 'Blue'], deck: 'Night pink (own)',
     eyes: { style: 'cross', colour: '#fff2a3' }, extras: 'Gauntlets (own)', shape: 'Standard', ours: ['mask', 'gauntlets', 'deck colours'],
   },
+  {
+    name: 'Tech (reference)',
+    head: ['Cap'], top: ['Panel jacket (own)', 'Ice'], bottom: ['Cargo trousers (own)', 'Night'], feet: ['Boots', 'Orange'], deck: 'BFCM Orange/Lilac',
+    extras: 'Gauntlets (own)', shape: 'Tall lanky', ours: ['jacket', 'cargos', 'gauntlets', 'body shape'],
+  },
 ];
